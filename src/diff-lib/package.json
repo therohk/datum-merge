@@ -30,6 +30,7 @@
 		"buildlib:dts": "tsc --project tsconfig.lib.json --outDir dist-diff/dts --declaration --declarationMap --emitDeclarationOnly",
 		"buildlib:cjs": "tsc --project tsconfig.lib.json --outDir dist-diff/cjs",
 		"buildlib:esm": "tsc --project tsconfig.lib.json --module ESNext --outDir dist-diff/esm",
+		"buildlib:esmpack": "node -e \"fs.writeFileSync('dist-diff/esm/package.json', JSON.stringify({ type: 'module' }))\"",
 		"buildlib:umd": "tsc --project tsconfig.lib.json -noEmit -skipLibCheck && node esbuild.lib.mjs production",
 		"buildlib": "run-s buildlib:*",
 		"compile": "tsc --project tsconfig.lib.json -noEmit -skipLibCheck"

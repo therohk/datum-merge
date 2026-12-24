@@ -19,5 +19,6 @@ export default {
     moduleNameMapper: {
         //requires transpilation
         "lodash-es": "lodash",
+        "^(\\.{1,2}/.*)\\.js$": "$1",
     },
 } as Config.InitialOptions;

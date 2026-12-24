@@ -16,11 +16,12 @@
     // "importHelpers": true,
     // "downlevelIteration": true,
     // "isolatedModules": true,
+    "erasableSyntaxOnly": true,
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "noImplicitOverride": true,
     "lib": ["ES6"],
   },
-  "include": [ "src/**/*.ts" ],
+  "include": [ "src/*.ts" ],
   "exclude": [ "**/*.test.ts" ],
 }
