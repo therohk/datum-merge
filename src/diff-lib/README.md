@@ -8,7 +8,7 @@ simply use `datum-diff` instead of the `datum-merge` libary in the examples belo
 
 for usage on browser environments :
 ```
-<script src="https://unpkg.com/datum-diff@1.0.5/dist-diff/umd/deep-diff.min.js"></script>
+<script src="https://unpkg.com/datum-diff@1.0.6/dist-diff/umd/deep-diff.min.js"></script>
 ```
 
 ## sources
