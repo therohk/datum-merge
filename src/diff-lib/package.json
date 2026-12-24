@@ -9,6 +9,8 @@
 	"module": "./dist-diff/esm/deep-diff.js",
 	"types": "./dist-diff/dts/deep-diff.d.ts",
 	"umd": "./dist-diff/umd/deep-diff.min.js",
+	"unpkg": "./dist-diff/umd/deep-diff.min.js",
+	"jsdelivr": "./dist-diff/umd/deep-diff.min.js",
 	"sideEffects": false,
 	"exports": {
 		".": {

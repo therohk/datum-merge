@@ -11,7 +11,7 @@ esbuild.build({
 	target: 'es6',
 	external: [],
 	logLevel: 'info',
-	sourcemap: 'external',
+	sourcemap: 'linked',
 	minify: true,
 	treeShaking: false,
 	legalComments: 'none',
