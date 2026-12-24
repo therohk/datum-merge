@@ -5,7 +5,6 @@ export default {
     testEnvironment: 'node',
     testMatch: [
         '<rootDir>/__tests__/**/*.test.ts',
-        // '<rootDir>/__tests__/**/*.test.js',
     ],
     collectCoverage: true,
     coverageDirectory: 'coverage/',
@@ -17,8 +16,6 @@ export default {
         '/src/index.ts',
     ],
     moduleNameMapper: {
-        //requires transpilation
-        "lodash-es": "lodash",
         "^(\\.{1,2}/.*)\\.js$": "$1",
     },
 } as Config.InitialOptions;
