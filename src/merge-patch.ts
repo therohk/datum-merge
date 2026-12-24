@@ -1,8 +1,8 @@
-import { emptyObject, isString } from "./type-utils";
-import { createValueKeys, deepClone, getObjectKeys } from "./datum-utils";
-import { asLodashPath, deepPatchLog } from "./patch-low";
-import { UpdateCode, MergeCode } from "./merge-low";
-import { DetailConfig, MergeConfig, detailMerge, fillUpdateCodes } from "./merge-conf";
+import { emptyObject, isString } from "./type-utils.js";
+import { createValueKeys, deepClone, getObjectKeys } from "./datum-utils.js";
+import { asLodashPath, deepPatchLog } from "./patch-low.js";
+import { UpdateCode, MergeCode } from "./merge-low.js";
+import { DetailConfig, MergeConfig, detailMerge, fillUpdateCodes } from "./merge-conf.js";
 
 export type MergeResult<T = any> = {
     path: string;

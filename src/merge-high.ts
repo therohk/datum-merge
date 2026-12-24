@@ -1,8 +1,8 @@
-import { isArrayOfAny, emptyObject, isObject, isString } from "./type-utils";
-import { deepClone, getObjectKeys, selectObjKeys } from "./datum-utils";
-import { MergeCode, UpdateCode, mergeScalarField, mergeVectorField } from "./merge-low";
-import { deepDiffTyped } from "./diff-high";
-import { PatchResult, deepPatchLog } from "./patch-low";
+import { isArrayOfAny, emptyObject, isObject, isString } from "./type-utils.js";
+import { deepClone, getObjectKeys, selectObjKeys } from "./datum-utils.js";
+import { MergeCode, UpdateCode, mergeScalarField, mergeVectorField } from "./merge-low.js";
+import { deepDiffTyped } from "./diff-high.js";
+import { PatchResult, deepPatchLog } from "./patch-low.js";
 
 export type MergePerms = {
     enable: boolean;

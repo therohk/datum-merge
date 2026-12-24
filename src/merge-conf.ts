@@ -1,8 +1,8 @@
-import { isArrayOfAny, emptyObject, isNullish, isObject, isString } from "./type-utils";
-import { deepClone, fastGlobMatch, getObjectKeys } from "./datum-utils";
-import { deepDiffTyped } from "./diff-high";
-import { UpdateCode, MergeCode, mergeScalarField, mergeVectorField } from "./merge-low";
-import { updateCodeInfo } from "./merge-high";
+import { isArrayOfAny, emptyObject, isNullish, isObject, isString } from "./type-utils.js";
+import { deepClone, fastGlobMatch, getObjectKeys } from "./datum-utils.js";
+import { deepDiffTyped } from "./diff-high.js";
+import { UpdateCode, MergeCode, mergeScalarField, mergeVectorField } from "./merge-low.js";
+import { updateCodeInfo } from "./merge-high.js";
 
 export type DetailConfig = {
     [key: string]: MergeCode | DetailConfig;
@@ -76,7 +76,8 @@ export function immutableDetailMerge(
 }
 
 /**
- * @returns list of mergeable keys for given config
+ * list of mergeable keys for given config
+ * @returns shallow key array
  */
 export function getDetailKeys(
     obj: any,

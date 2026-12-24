@@ -1,8 +1,8 @@
-import { get, has, set, toPath, unset } from "lodash-es";
-import { isNullish, isPrimitive } from "./type-utils";
-import { deepClone, deepEquals } from "./datum-utils";
-import { Diff } from "./diff-lib/deep-diff";
-import { deepDiffLow } from "./diff-high";
+import { get, has, set, toPath, unset } from "./lodash-utils.js";
+import { isNullish, isPrimitive } from "./type-utils.js";
+import { deepClone, deepEquals } from "./datum-utils.js";
+import { Diff } from "./diff-lib/deep-diff.js";
+import { deepDiffLow } from "./diff-high.js";
 
 export type PatchResult<T = any> = {
     path: string;
@@ -36,10 +36,10 @@ export function diffToPatchLog(
                 break;
             case "A":
                 pointer = `${pointer}/${dif.index}`;
-                if (dif.item?.kind === 'N') {
+                if (dif.item?.kind === "N") {
                     jsonPatch.push({ op: "add", path: pointer, value: dif.item.rhs });
                 }
-                if (dif.item?.kind === 'D') {
+                if (dif.item?.kind === "D") {
                     jsonPatch.push({ op: "remove", path: pointer, prev: dif.item.lhs });
                 }
                 break;
@@ -159,23 +159,24 @@ export function immutablePatch(
     } else {
         applyPatchLog(patchSrc, targetCopy);
     }
+    // deepCompact(targetCopy);
     return targetCopy;
 };
 
 //-----------------------------------------------------------------------------
 
 function escapePathPart(path: PropertyKey): string {
-    if (typeof path === 'number')
+    if (typeof path === "number")
         return path.toString();
-    if (typeof path === 'symbol')
+    if (typeof path === "symbol")
         return path.toString();
-    if (path.indexOf('/') === -1 && path.indexOf('~') === -1)
+    if (path.indexOf("/") === -1 && path.indexOf("~") === -1)
         return path;
-    return path.replace(/~/g, '~0').replace(/\//g, '~1');
+    return path.replace(/~/g, "~0").replace(/\//g, "~1");
 }
 
 function unescapePathPart(path: string): string {
-    return path.replace(/~1/g, '/').replace(/~0/g, '~');
+    return path.replace(/~1/g, "/").replace(/~0/g, "~");
 }
 
 function asJsonPointer(path: PropertyKey[]): string {

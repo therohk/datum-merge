@@ -1,9 +1,9 @@
-import { deepClone } from "../src/datum-utils";
-import { deepCompact } from "../src/diff-high";
-import { UpdateCode } from "../src/merge-low";
-import { MergeConfig, immutableCustomMerge } from "../src/merge-conf";
-import { bypassMergePatch, customMergePatch } from "../src/merge-patch";
-import { deepPatchLog, immutablePatch } from "../src/patch-low";
+import { deepClone } from "../src/datum-utils.js";
+import { deepCompact } from "../src/diff-high.js";
+import { UpdateCode } from "../src/merge-low.js";
+import { MergeConfig, immutableCustomMerge } from "../src/merge-conf.js";
+import { bypassMergePatch, customMergePatch } from "../src/merge-patch.js";
+import { deepPatchLog, immutablePatch } from "../src/patch-low.js";
 
 describe("validate-merge-patch", () => {
 
@@ -65,7 +65,7 @@ describe("validate-merge-patch", () => {
         expect(ucSrc).toEqual(srcBkp);
     });
 
-    test('should apply and revert patch log', async () => {
+    test("should apply and revert patch log", async () => {
 
         const mergedOne = immutableCustomMerge(ucTrg, ucSrc, mc);
         const patchLog = deepPatchLog(ucTrg, mergedOne, false, true);
