@@ -1,10 +1,10 @@
-import { deepClone, deepEquals } from "../src/datum-utils";
-import { mergeVectors, UpdateCode } from "../src/merge-low";
-import { immutableDeepMerge, immutableMerge } from "../src/merge-high";
+import { deepClone, deepEquals } from "../src/datum-utils.js";
+import { mergeVectors, UpdateCode } from "../src/merge-low.js";
+import { immutableDeepMerge, immutableMerge } from "../src/merge-high.js";
 
 describe("validate-merge-utils", () => {
 
-    test('should merge scalar fields with update code', async () => {
+    test("should merge scalar fields with update code", async () => {
         const lhsS: any = { y: "t", z: "t" };
         const rhsS: any = { x: "s", z: "s" };
 
@@ -22,8 +22,8 @@ describe("validate-merge-utils", () => {
         expect(immutableMerge(lhsS, rhsS, UpdateCode.N)).toStrictEqual(lhsS);
 
         //scalar unset
-        lhsS['d'] = "t";
-        rhsS['d'] = undefined;
+        lhsS["d"] = "t";
+        rhsS["d"] = undefined;
         expect(immutableMerge(lhsS, rhsS, UpdateCode.D)).toEqual({ y: "t", z: "t" });
         expect(immutableMerge(lhsS, rhsS, UpdateCode.U)).toEqual({ y: "t", z: "s" });
         expect(immutableMerge(lhsS, rhsS, UpdateCode.Y)).toEqual({ x: "s", y: "t", z: "s" });
@@ -38,7 +38,7 @@ describe("validate-merge-utils", () => {
 
     });
 
-    test('should merge vector fields with update code', async () => {
+    test("should merge vector fields with update code", async () => {
 
         const uc = UpdateCode.B;
         const lhs = { a: ["11", "22", "33"], tv: ["t"], ts: "ts" };
@@ -114,7 +114,7 @@ describe("validate-merge-utils", () => {
 
     });
 
-    test('should merge nested fields with update code', async () => {
+    test("should merge nested fields with update code", async () => {
 
         const sc = UpdateCode.B;
         const vc = UpdateCode.XM;

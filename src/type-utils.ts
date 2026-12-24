@@ -12,19 +12,19 @@ export type SafeTupleObj = { [label: string]: SafeTypes };
 export type TupleObj = { [label: string]: any };
 
 export function isString(value: any): value is string {
-    return typeof value === 'string';
+    return typeof value === "string";
 }
 
 export function isNumber(value: any): value is number {
-    return typeof value === 'number';
+    return typeof value === "number";
 }
 
 export function isBoolean(value: any): value is boolean {
-    return typeof value === 'boolean';
+    return typeof value === "boolean";
 }
 
 export function isPrimitive(value: any): value is Primitive {
-    return ['string', 'number', 'boolean'].includes(typeof value);
+    return ["string", "number", "boolean"].includes(typeof value);
 }
 
 export function isNullish(value: any): boolean {
@@ -33,18 +33,18 @@ export function isNullish(value: any): boolean {
 
 export function emptyString(str: string): boolean {
     return (str == null)
-        || (str === '')
+        || (str === "")
         || (/^\s*$/.test(str));
 }
 
 export function integerString(str: string): boolean {
     return ((str != null)
-        && (str !== '')
+        && (str !== "")
         && Number.isSafeInteger(Number(str.toString())));
 }
 
 export function isObject(value: any): value is object {
-    return typeof value === 'object'
+    return typeof value === "object"
         && !Array.isArray(value)
         && value !== null;
 }
@@ -82,13 +82,13 @@ export function emptyValue(value: any): boolean {
 
 export function typeOfValue(value: any): string {
     // if (isNullish(value))
-    //     return 'null'; //scalar
+    //     return "null"; //scalar
     const type = typeof value;
-    if (type !== 'object') {
+    if (type !== "object") {
         return type; //scalar
     } else if (Array.isArray(value)) {
-        return 'array'; //vector
+        return "array"; //vector
     } else {
-        return 'object'; //nested
+        return "object"; //nested
     }
 }

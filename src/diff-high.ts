@@ -1,6 +1,6 @@
-import { emptyObject, isArrayOfAny, isNullish } from "./type-utils";
-import { getObjectKeys, isPlainObject } from "./datum-utils";
-import { Diff, applyChange, diff, orderIndependentDiff } from "./diff-lib/deep-diff";
+import { emptyObject, isArrayOfAny, isNullish } from "./type-utils.js";
+import { getObjectKeys, isPlainObject } from "./datum-utils.js";
+import { Diff, applyChange, diff, orderIndependentDiff } from "./diff-lib/deep-diff.js";
 // import { Diff, applyChange, diff, orderIndependentDiff } from "deep-diff"; //old library
 
 /**
@@ -145,7 +145,7 @@ export function flattenObject(
             if (Object(value) === value) {
                 dfs(value);
             } else {
-                flatObj[parts.join('.')] = value;
+                flatObj[parts.join(".")] = value;
             }
             parts.pop();
         }
@@ -159,7 +159,7 @@ export function unflattenObject(
 ): Record<string, any> {
     const unflatObj: Record<string, any> = {};
     for (const [path, value] of Object.entries(flatObj)) {
-        const parts: string[] = path.split('.');
+        const parts: string[] = path.split(".");
         let obj = unflatObj;
         for (const [d, label] of parts.slice(0, -1).entries()) {
             if (!obj[label]) {

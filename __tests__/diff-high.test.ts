@@ -1,11 +1,11 @@
-import { deepClone, deepEquals } from "../src/datum-utils";
-import { Diff } from "../src/diff-lib/deep-diff";
-import { antiDiffTyped, deepDiffFlat, deepDiffLow, deepDiffTyped } from "../src/diff-high";
-import { deepPatchLog } from "../src/patch-low";
+import { deepClone, deepEquals } from "../src/datum-utils.js";
+import { Diff } from "../src/diff-lib/deep-diff.js";
+import { antiDiffTyped, deepDiffFlat, deepDiffLow, deepDiffTyped } from "../src/diff-high.js";
+import { deepPatchLog } from "../src/patch-low.js";
 
 describe("validate-diff-utils", () => {
 
-    test('objects passed to diff should be immutable', async () => {
+    test("objects passed to diff should be immutable", async () => {
 
         const trg = { arN: ["a"], arD: ["a", "b"], d: "del", e: "old", vD: ["del"], oa: [{ x: "a" }, { b: "b" }], oD: { x: "y" } };
         const src = { arN: ["y", "z"], arD: ["z"], n: "new", e: "new", vN: ["new"], oa: [{ y: "b" }, { b: "b" }], sN: ["1", "2"] };
@@ -40,10 +40,10 @@ describe("validate-diff-utils", () => {
         expect(src).toStrictEqual(srcBkp);
     });
 
-    test('should generate json patch from diff', async () => {
+    test("should generate json patch from diff", async () => {
 
-        const trg = { arN: ["a"], arD: ["a", "b"], d: "del", ['e/e']: "old", vD: ["del"], oi: ["1", "2"], oa: [{ x: "a" }, { b: "b" }], oD: { x: "y" } };
-        const src = { arN: ["y", "z"], arD: ["z"], n: "new", ['e/e']: "new", vN: ["new"], oi: ["2", "1"], oa: [{ y: "b" }, { b: "b" }], ['s~N']: ["1", "2"] };
+        const trg = { arN: ["a"], arD: ["a", "b"], d: "del", ["e/e"]: "old", vD: ["del"], oi: ["1", "2"], oa: [{ x: "a" }, { b: "b" }], oD: { x: "y" } };
+        const src = { arN: ["y", "z"], arD: ["z"], n: "new", ["e/e"]: "new", vN: ["new"], oi: ["2", "1"], oa: [{ y: "b" }, { b: "b" }], ["s~N"]: ["1", "2"] };
         const sam = { arS: ["a", "b"], sm: "old", oS: { x: "y" }, oaS: [{ x: "a" }, { 1: "b" }] };
 
         const trgBkp = deepClone(trg);

@@ -1,13 +1,13 @@
-import { deepClone } from "../src/datum-utils";
-import { UpdateCode } from "../src/merge-low";
-import { deepDiffTyped } from "../src/diff-high";
-import { bypassMergeDiff, diffFromMerge, immutableDeepMerge } from "../src/merge-high";
-import { DetailConfig, immutableDetailMerge } from "../src/merge-conf";
-import { MergeConfig, customMergeDiff, fillUpdateCodes, immutableCustomMerge } from "../src/merge-conf";
+import { deepClone } from "../src/datum-utils.js";
+import { UpdateCode } from "../src/merge-low.js";
+import { deepDiffTyped } from "../src/diff-high.js";
+import { bypassMergeDiff, diffFromMerge, immutableDeepMerge } from "../src/merge-high.js";
+import { DetailConfig, immutableDetailMerge } from "../src/merge-conf.js";
+import { MergeConfig, customMergeDiff, fillUpdateCodes, immutableCustomMerge } from "../src/merge-conf.js";
 
 describe("validate-merge-conf", () => {
 
-    test('should detail merge fields with exact config', async () => {
+    test("should detail merge fields with exact config", async () => {
 
         const deepT = { oa: [{ x: "a" }, { c: "z" }, { b: "b" }], o: { z: ["a", "b"] }, del: "x" };
         const deepS = { oa: [{ y: "b" }, { b: "b" }], o: { z: ["c"] }, del: null };
@@ -39,7 +39,7 @@ describe("validate-merge-conf", () => {
         expect(oCodes).toStrictEqual(oCodesBkp);
     });
 
-    test('should custom merge fields with filled config', async () => {
+    test("should custom merge fields with filled config", async () => {
 
         expect(immutableCustomMerge({}, { s: "new" }, { scalar: UpdateCode.B })).toEqual({ s: "new" });
         expect(immutableCustomMerge({ v: ["old"] }, { v: "new" }, { "*": UpdateCode.XM }).v).toEqual(["old", "new"]);
@@ -73,9 +73,9 @@ describe("validate-merge-conf", () => {
             obv: UpdateCode.XM,
             pAt: UpdateCode.B,
         };
-        expect(fillUpdateCodes(ucTest, {}, true, [])).toMatchObject({ e1: 'N', e2: 'N', e3: 'N', e4: 'XS' });
-        expect(fillUpdateCodes(ucTest, mergeConf)).toMatchObject({ obs: { x: 'B', y: 'N' }, obv: 'XM', obu: { z: 'XM' } });
-        expect(fillUpdateCodes(ucTest, { ...mergeConf, ["*At*"]: UpdateCode.N })).toMatchObject({ pAt: 'B', pAt2: 'N' });
+        expect(fillUpdateCodes(ucTest, {}, true, [])).toMatchObject({ e1: "N", e2: "N", e3: "N", e4: "XS" });
+        expect(fillUpdateCodes(ucTest, mergeConf)).toMatchObject({ obs: { x: "B", y: "N" }, obv: "XM", obu: { z: "XM" } });
+        expect(fillUpdateCodes(ucTest, { ...mergeConf, ["*At*"]: UpdateCode.N })).toMatchObject({ pAt: "B", pAt2: "N" });
 
         expect(immutableCustomMerge(ucTrg, ucTest, mergeConf)).toEqual({
             sc: "s", vc: ["1"], m: ["3", "2"],

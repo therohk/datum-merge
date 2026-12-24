@@ -1,10 +1,10 @@
-import { emptyObject, emptyValue, isArrayOf, isArrayOfAny, isObject, isString, typeOfValue } from "../src/type-utils";
-import { areArraysEqual, deepClone, deepEquals, deepEqualsPath } from "../src/datum-utils";
-import { deepDiffFlat, deepDiffTyped, flattenObject, unflattenObject } from "../src/diff-high";
+import { emptyObject, emptyValue, isArrayOf, isArrayOfAny, isObject, isString, typeOfValue } from "../src/type-utils.js";
+import { areArraysEqual, deepClone, deepEquals, deepEqualsPath } from "../src/datum-utils.js";
+import { deepDiffFlat, deepDiffTyped, flattenObject, unflattenObject } from "../src/diff-high.js";
 
 describe("validate-utils", () => {
 
-    test('should validate type utils', async () => {
+    test("should validate type utils", async () => {
 
         expect(isObject({})).toBe(true);
         expect(isObject([])).toBe(false);
@@ -44,7 +44,7 @@ describe("validate-utils", () => {
 
     });
 
-    test('should flatten and unflatten object', async () => {
+    test("should flatten and unflatten object", async () => {
 
         const one = { same: "val", arr: ["1", "2", "5"], simp: "was", remove: "me", change: ["woof"], deep: { x: "1", y: "2", a: [5, 6] } };
         const two = { same: "val", arr: ["1", "56", "2", "4"], simp: "now", insert: "this", change: ["oink"], deep: { z: "3", y: "4" } };
@@ -64,7 +64,7 @@ describe("validate-utils", () => {
         expect(two).toEqual(twoBkp);
     });
 
-    test('objects match with deep equality checks', async () => {
+    test("objects match with deep equality checks", async () => {
 
         const lhsO = { o: [{ a: 1 }, { b: 2 }], v: ["11", "22", "33"] };
         const rhsO = { o: [{ a: 1 }, { b: 2 }], v: ["11", "22", "33"] };

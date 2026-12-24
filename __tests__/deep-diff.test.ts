@@ -1,4 +1,4 @@
-import { PreFilterFunction, PreFilterObject, accumulateDiff, applyChange, applyDiff, diff, getOrderIndependentHash, orderIndependentDiff, revertChange } from "../src/diff-lib/deep-diff";
+import { PreFilterFunction, PreFilterObject, accumulateDiff, applyChange, applyDiff, diff, getOrderIndependentHash, orderIndependentDiff, revertChange } from "../src/diff-lib/deep-diff.js";
 
 describe('validate-diff-lib', function () {
     const empty = {};

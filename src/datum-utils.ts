@@ -1,5 +1,5 @@
-import { cloneDeep, get } from "lodash-es";
-import equal from 'fast-deep-equal';
+import equal from "fast-deep-equal";
+import { cloneDeep, get } from "./lodash-utils.js";
 
 export function getObjectKeys(
     obj: any,
@@ -21,7 +21,7 @@ export function getObjectKeys(
 export function isPlainObject(
     value: any,
 ): value is object { //obj is Datum
-    if (typeof value !== 'object' || value === null)
+    if (typeof value !== "object" || value === null)
         return false;
     const proto = Object.getPrototypeOf(value);
     return proto === null || proto === Object.prototype;

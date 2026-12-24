@@ -1,6 +1,6 @@
-import { concat, difference, differenceWith, intersection, intersectionWith, union, unionWith } from "lodash-es";
-import { emptyValue, isArrayOf, isArrayOfAny, isNullish, isPrimitive, typeOfValue } from "./type-utils";
-import { areArraysEqual, deepClone, deepEquals } from "./datum-utils";
+import { concat, difference, differenceWith, intersection, intersectionWith, union, unionWith } from "./lodash-utils.js";
+import { emptyValue, isArrayOf, isArrayOfAny, isNullish, isPrimitive, typeOfValue } from "./type-utils.js";
+import { areArraysEqual, deepClone, deepEquals } from "./datum-utils.js";
 
 export const UpdateCode = {
     T: "T", //touch, blank update
