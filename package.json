@@ -1,6 +1,6 @@
 {
 	"name": "datum-merge",
-	"version": "2.0.0",
+	"version": "2.1.0",
 	"author": "Rohit Kulkarni <rohk@live.com>",
 	"license": "MIT",
 	"description": "Simplified diff and merging for deeply nested objects",
@@ -58,7 +58,7 @@
 		"ts-jest": "^29.1.0",
 		"ts-node": "^10.9.2",
 		"tslib": "2.8.1",
-		"typescript": "5.7.3",
+		"typescript": "5.9.2",
 		"lodash": "4.18.1",
 		"esbuild": "0.25.6"
 	},
