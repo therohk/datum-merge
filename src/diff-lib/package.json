@@ -1,6 +1,6 @@
 {
 	"name": "datum-diff",
-	"version": "1.0.5",
+	"version": "1.0.6",
 	"author": "Rohit Kulkarni <rohk@live.com>",
 	"license": "MIT",
 	"description": "deep-diff js library rewritten in typescript",
